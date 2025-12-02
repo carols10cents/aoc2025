@@ -9,7 +9,7 @@ fn main() {
         dial.spin(dir, amt);
     }
 
-    println!("{}", dial.num_times_at_zero);
+    println!("{}", dial.zero_times);
 }
 
 #[derive(Debug, Copy, Clone, PartialEq)]
@@ -21,14 +21,14 @@ enum Dir {
 #[derive(Debug, Copy, Clone, PartialEq)]
 struct Dial {
     position: i32,
-    num_times_at_zero: usize,
+    zero_times: usize,
 }
 
 impl Default for Dial {
     fn default() -> Self {
         Self {
             position: 50,
-            num_times_at_zero: 0,
+            zero_times: 0,
         }
     }
 }
@@ -52,7 +52,7 @@ impl Dial {
         }
 
         if self.position == 0 {
-            self.num_times_at_zero += 1;
+            self.zero_times += 1;
         }
     }
 }
@@ -83,7 +83,7 @@ mod tests {
 
         dial.spin(Dir::R, 48);
         assert_eq!(dial.position, 0);
-        assert_eq!(dial.num_times_at_zero, 1);
+        assert_eq!(dial.zero_times, 1);
 
         dial.spin(Dir::L, 5);
         assert_eq!(dial.position, 95);
@@ -93,14 +93,14 @@ mod tests {
 
         dial.spin(Dir::L, 55);
         assert_eq!(dial.position, 0);
-        assert_eq!(dial.num_times_at_zero, 2);
+        assert_eq!(dial.zero_times, 2);
 
         dial.spin(Dir::L, 1);
         assert_eq!(dial.position, 99);
 
         dial.spin(Dir::L, 99);
         assert_eq!(dial.position, 0);
-        assert_eq!(dial.num_times_at_zero, 3);
+        assert_eq!(dial.zero_times, 3);
 
         dial.spin(Dir::R, 14);
         assert_eq!(dial.position, 14);
@@ -108,6 +108,6 @@ mod tests {
         dial.spin(Dir::L, 82);
         assert_eq!(dial.position, 32);
 
-        assert_eq!(dial.num_times_at_zero, 3);
+        assert_eq!(dial.zero_times, 3);
     }
 }
