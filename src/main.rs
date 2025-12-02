@@ -1,5 +1,15 @@
 fn main() {
-    println!("Hello, world!");
+    let mut dial = Dial::default();
+
+    let input = std::fs::read_to_string("input.txt").unwrap();
+    for line in input.lines() {
+        let dir = if &line[0..1] == "L" { Dir::L } else { Dir::R };
+
+        let amt: i32 = line[1..].parse().unwrap();
+        dial.spin(dir, amt);
+    }
+
+    println!("{}", dial.num_times_at_zero);
 }
 
 #[derive(Debug, Copy, Clone, PartialEq)]
