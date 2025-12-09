@@ -1,10 +1,27 @@
 fn main() {}
 
-struct TileFloor {}
+struct TileFloor {
+    red_tiles: Vec<Tile>,
+}
+
+struct Tile {
+    x: usize,
+    y: usize,
+}
 
 impl TileFloor {
     fn new(input: String) -> Self {
-        todo!()
+        let mut red_tiles = vec![];
+
+        for line in input.lines() {
+            let coords: Vec<_> = line.split(',').collect();
+            red_tiles.push(Tile {
+                x: coords[0].parse().unwrap(),
+                y: coords[1].parse().unwrap(),
+            });
+        }
+
+        Self { red_tiles }
     }
 }
 
