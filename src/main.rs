@@ -23,13 +23,32 @@ impl TileFloor {
 
         Self { red_tiles }
     }
+
+    fn max_x(&self) -> usize {
+        self.red_tiles.iter().map(|t| t.x).max().unwrap_or(0)
+    }
+
+    fn max_y(&self) -> usize {
+        self.red_tiles.iter().map(|t| t.y).max().unwrap_or(0)
+    }
 }
 
 use std::fmt;
 
 impl fmt::Display for TileFloor {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        todo!()
+        let mut s: Vec<Vec<&'static str>> = (0..self.max_y() + 2)
+            .map(|_| (0..self.max_x() + 3).map(|_| "◻️").collect())
+            .collect();
+
+        for tile in &self.red_tiles {
+            s[tile.y][tile.x] = "🟥";
+        }
+
+        for line in s {
+            writeln!(f, "{}", line.join(""))?;
+        }
+        Ok(())
     }
 }
 
@@ -40,19 +59,35 @@ mod tests {
     #[test]
     fn simple_input() {
         let input = std::fs::read_to_string("input.txt").unwrap();
+
         let input_case = TileFloor::new(input);
+        println!("{}", input_case);
+
+        let expected_output = "\
+◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️
+◻️◻️◻️◻️◻️◻️◻️🟥◻️◻️◻️🟥◻️◻️
+◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️
+◻️◻️🟥◻️◻️◻️◻️🟥◻️◻️◻️◻️◻️◻️
+◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️
+◻️◻️🟥◻️◻️◻️◻️◻️◻️🟥◻️◻️◻️◻️
+◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️
+◻️◻️◻️◻️◻️◻️◻️◻️◻️🟥◻️🟥◻️◻️
+◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️";
+        println!("{}", expected_output);
+
         assert_eq!(
             input_case.to_string(),
             "\
-..............
-.......#...#..
-..............
-..#....#......
-..............
-..#......#....
-..............
-.........#.#..
-.............."
+◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️
+◻️◻️◻️◻️◻️◻️◻️🟥◻️◻️◻️🟥◻️◻️
+◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️
+◻️◻️🟥◻️◻️◻️◻️🟥◻️◻️◻️◻️◻️◻️
+◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️
+◻️◻️🟥◻️◻️◻️◻️◻️◻️🟥◻️◻️◻️◻️
+◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️
+◻️◻️◻️◻️◻️◻️◻️◻️◻️🟥◻️🟥◻️◻️
+◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️
+"
         );
     }
 }
