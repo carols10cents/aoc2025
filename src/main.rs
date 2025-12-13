@@ -1,9 +1,11 @@
 fn main() {}
 
+#[derive(Debug, Clone)]
 struct TileFloor {
     red_tiles: Vec<Tile>,
 }
 
+#[derive(Debug, Copy, Clone)]
 struct Tile {
     x: usize,
     y: usize,
@@ -31,12 +33,24 @@ impl TileFloor {
     fn max_y(&self) -> usize {
         self.red_tiles.iter().map(|t| t.y).max().unwrap_or(0)
     }
-}
 
-use std::fmt;
+    fn max_rectangle_area(&self) -> usize {
+        let mut max = 0;
+        for tile in &self.red_tiles {
+            for other_tile in &self.red_tiles {
+                display_filled_area(self.to_grid, tile, other_tile);
+                let area = (other_tile.x as i32 - tile.x as i32 + 1).abs()
+                    * (other_tile.y as i32 - tile.y as i32 + 1).abs();
+                if area > max {
+                    max = area;
+                }
+            }
+        }
 
-impl fmt::Display for TileFloor {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
+        max as usize
+    }
+
+    fn to_grid(&self) -> Vec<Vec<&'static str>> {
         let mut s: Vec<Vec<&'static str>> = (0..self.max_y() + 2)
             .map(|_| (0..self.max_x() + 3).map(|_| "◻️").collect())
             .collect();
@@ -45,6 +59,17 @@ impl fmt::Display for TileFloor {
             s[tile.y][tile.x] = "🟥";
         }
 
+        s
+    }
+}
+
+fn display_filled_area(mut grid: Vec<Vec<&'static str>>, tile: )
+
+use std::fmt;
+
+impl fmt::Display for TileFloor {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
+        let s = self.to_grid();
         for line in s {
             writeln!(f, "{}", line.join(""))?;
         }
@@ -89,5 +114,7 @@ mod tests {
 ◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️◻️
 "
         );
+
+        assert_eq!(input_case.max_rectangle_area(), 50);
     }
 }
